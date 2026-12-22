@@ -1,0 +1,9 @@
+{"first": ["通知 / Notices", "Notes: 0", "Pinned: 0", "Target H", "Target C", "Footer / フッター", "Add Note", "Remove Newest", "Pin Newest", "Toggle H", "Toggle C", "Lock Add", "Recolor"],
+ "steps": [
+  {"do": "click", "on": "Add Note", "see": ["Note 1 / ノート 1", "Notes: 1", "NEW / 新着"], "gone": ["Notes: 0"]},
+  {"do": "click", "on": "Add Note", "see": ["Note 1 / ノート 1", "Note 2 / ノート 2", "Notes: 2"], "gone": ["Notes: 1"]},
+  {"do": "click", "on": "Pin Newest", "see": ["Note 1 / ノート 1", "Note 2 / ノート 2", "Notes: 1", "Pinned: 1"], "gone": ["Notes: 2", "Pinned: 0"]},
+  {"do": "click", "on": "Remove Newest", "see": ["Note 2 / ノート 2", "Notes: 0", "Pinned: 1", "NEW / 新着"], "gone": ["Note 1 / ノート 1", "Notes: 1"]},
+  {"do": "click", "on": "Toggle H", "see": ["Target C", "Footer / フッター"], "gone": ["Target H"]},
+  {"do": "click", "on": "Toggle C", "see": ["Footer / フッター", "Note 2 / ノート 2"], "gone": ["Target H", "Target C"]}
+ ]}

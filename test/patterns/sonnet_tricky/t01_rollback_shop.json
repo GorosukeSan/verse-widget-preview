@@ -1,0 +1,8 @@
+{"first": ["ショップ / Shop", "Coins: 10", "Items: (none)", "ようこそ / Welcome", "Buy Sword 6", "Buy Shield 5", "Buy Potion 3", "Reset"],
+ "steps": [
+  {"do": "click", "on": "Buy Sword 6", "see": ["Coins: 4", "Items: Sword", "Bought Sword / 購入"], "gone": ["Coins: 10", "Items: (none)", "ようこそ / Welcome"]},
+  {"do": "click", "on": "Buy Shield 5", "see": ["Coins: 4", "Items: Sword", "Not enough coins / コイン不足"], "gone": ["Bought Sword / 購入"]},
+  {"do": "click", "on": "Buy Potion 3", "see": ["Coins: 1", "Items: Sword, Potion", "Bought Potion / 購入"], "gone": ["Coins: 4", "Items: Sword", "Not enough coins / コイン不足"]},
+  {"do": "click", "on": "Buy Sword 6", "see": ["Coins: 1", "Items: Sword, Potion", "Already owned / 所持済み"], "gone": ["Bought Potion / 購入"]},
+  {"do": "click", "on": "Reset", "see": ["Coins: 10", "Items: (none)", "Reset / リセット"], "gone": ["Coins: 1", "Items: Sword, Potion", "Already owned / 所持済み"]}
+ ]}

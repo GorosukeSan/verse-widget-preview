@@ -1,0 +1,59 @@
+{
+ "first": [
+  "状態 Status: 未実行 idle",
+  "データ削除 Delete data"
+ ],
+ "steps": [
+  {
+   "do": "click",
+   "on": "データ削除 Delete data",
+   "see": [
+    "警告 / WARNING",
+    "セーブデータを削除しますか? / Delete the save data?",
+    "この操作は取り消せません / This cannot be undone",
+    "はい Yes",
+    "いいえ No"
+   ],
+   "gone": []
+  },
+  {
+   "do": "click",
+   "on": "いいえ No",
+   "see": [
+    "状態 Status: キャンセル cancelled"
+   ],
+   "gone": [
+    "状態 Status: 未実行 idle",
+    "警告 / WARNING",
+    "セーブデータを削除しますか? / Delete the save data?",
+    "この操作は取り消せません / This cannot be undone",
+    "はい Yes",
+    "いいえ No"
+   ]
+  },
+  {
+   "do": "click",
+   "on": "データ削除 Delete data",
+   "see": [
+    "警告 / WARNING",
+    "はい Yes",
+    "いいえ No"
+   ],
+   "gone": []
+  },
+  {
+   "do": "click",
+   "on": "はい Yes",
+   "see": [
+    "状態 Status: 削除しました deleted"
+   ],
+   "gone": [
+    "状態 Status: キャンセル cancelled",
+    "警告 / WARNING",
+    "セーブデータを削除しますか? / Delete the save data?",
+    "はい Yes",
+    "いいえ No"
+   ]
+  }
+ ]
+}

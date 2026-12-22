@@ -1,0 +1,10 @@
+{
+  "first": ["インベントリ / Inventory", "アイテム / Item", "[ポーション / Potion]", "価格 / Price", "価格 / Price: 500", "状態 / State", "在庫 / Stock: 5 個 / pcs", "割引 / Discount: OFF", "統計 / Stats", "最小 / Min: 500  最大 / Max: 1200", "範囲 / Range: 500-1200  合計 / Total: 2500", "税 / Tax: 25%", "次へ / Next", "割引 / Discount"],
+  "steps": [
+    {"do": "click", "on": "次へ / Next", "see": ["[ソード / Sword]", "価格 / Price: 1200", "在庫 / Stock: 2 個 / pcs"], "gone": ["[ポーション / Potion]", "価格 / Price: 500", "在庫 / Stock: 5 個 / pcs"]},
+    {"do": "click", "on": "割引 / Discount", "see": ["価格 / Price: 960 (-20%)", "割引 / Discount: ON"], "gone": ["価格 / Price: 1200", "割引 / Discount: OFF"]},
+    {"do": "click", "on": "次へ / Next", "see": ["[盾 / Shield]", "価格 / Price: 640 (-20%)", "在庫 / Stock: 9 個 / pcs"], "gone": ["[ソード / Sword]", "価格 / Price: 960 (-20%)"]},
+    {"do": "click", "on": "割引 / Discount", "see": ["価格 / Price: 800", "割引 / Discount: OFF"], "gone": ["価格 / Price: 640 (-20%)", "割引 / Discount: ON"]},
+    {"do": "click", "on": "次へ / Next", "see": ["[ポーション / Potion]", "価格 / Price: 500", "在庫 / Stock: 5 個 / pcs"], "gone": ["[盾 / Shield]", "価格 / Price: 800"]}
+  ]
+}

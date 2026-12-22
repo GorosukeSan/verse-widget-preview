@@ -1,0 +1,6 @@
+{"first": ["ショップ / Shop", "所持金 / Gold: 200", "鉄の剣 / Iron Sword", "120 G", "木の盾 / Wooden Shield", "80 G", "回復薬 / Potion", "30 G", "疾風のブーツ / Swift Boots", "250 G", "購入 / Buy"],
+ "steps": [
+  {"do": "click", "on": "購入 / Buy", "see": ["所持金 / Gold: 80", "購入済み / Owned"], "gone": ["所持金 / Gold: 200"]},
+  {"do": "click", "on": "購入 / Buy", "see": ["所持金 / Gold: 0"], "gone": ["所持金 / Gold: 80"]},
+  {"do": "click", "on": "購入 / Buy", "see": ["お金が足りません / Not enough gold", "所持金 / Gold: 0"], "gone": []}
+ ]}

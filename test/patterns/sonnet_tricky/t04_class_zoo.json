@@ -1,0 +1,8 @@
+{"first": ["どうぶつ図鑑 / Zoo", "Name: Tama", "Tama says Meow", "Mood: init:Tama", "Kind: cat / ネコ", "Points: 9", "Box: 3 items", "Pair: Tama=3", "Next", "Add Cat"],
+ "steps": [
+  {"do": "click", "on": "Next", "see": ["Name: Pochi", "Pochi says ワン (loyal)", "Mood: init:Pochi", "Kind: dog / イヌ", "Points: -"], "gone": ["Name: Tama", "Tama says Meow", "Mood: init:Tama", "Kind: cat / ネコ", "Points: 9"]},
+  {"do": "click", "on": "Next", "see": ["Name: Piyo", "Piyo says Tweet!", "Mood: init:Piyo", "Kind: other / その他", "Points: -"], "gone": ["Name: Pochi", "Pochi says ワン (loyal)", "Kind: dog / イヌ"]},
+  {"do": "click", "on": "Add Cat", "see": ["Name: Piyo", "Box: 4 items", "Pair: Tama=4"], "gone": ["Box: 3 items", "Pair: Tama=3"]},
+  {"do": "click", "on": "Next", "see": ["Name: Cat4", "Cat4 says Meow", "Mood: init:Cat4", "Kind: cat / ネコ", "Points: 7"], "gone": ["Name: Piyo", "Piyo says Tweet!", "Kind: other / その他"]},
+  {"do": "click", "on": "Next", "see": ["Name: Tama", "Tama says Meow", "Mood: init:Tama", "Kind: cat / ネコ", "Points: 9", "Box: 4 items"], "gone": ["Name: Cat4", "Cat4 says Meow", "Points: 7"]}
+ ]}

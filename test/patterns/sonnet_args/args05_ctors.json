@@ -1,0 +1,11 @@
+{
+  "first": ["キャラクターカード / Character Card", "ヒーロー / Hero", "HP 100 / 100", "攻撃 / Attack: 12 pt", "ヒーロー / Hero の運 / Luck: 7%", "状態 / Status: 良好 / Fine", "ダメージ / Hit 15", "回復 / Heal 10", "次へ / Next"],
+  "steps": [
+    {"do": "click", "on": "ダメージ / Hit 15", "see": ["HP 85 / 100"], "gone": ["HP 100 / 100"]},
+    {"do": "click", "on": "次へ / Next", "see": ["魔法使い / Mage", "HP 60 / 60", "攻撃 / Attack: 20 pt", "魔法使い / Mage の運 / Luck: 30%", "状態 / Status: 良好 / Fine"], "gone": ["ヒーロー / Hero", "HP 85 / 100", "攻撃 / Attack: 12 pt", "ヒーロー / Hero の運 / Luck: 7%"]},
+    {"do": "click", "on": "ダメージ / Hit 15", "see": ["HP 45 / 60"], "gone": ["HP 60 / 60"]},
+    {"do": "click", "on": "ダメージ / Hit 15", "see": ["HP 30 / 60"], "gone": ["HP 45 / 60"]},
+    {"do": "click", "on": "ダメージ / Hit 15", "see": ["HP 15 / 60", "状態 / Status: 危険 / Danger"], "gone": ["HP 30 / 60", "状態 / Status: 良好 / Fine"]},
+    {"do": "click", "on": "回復 / Heal 10", "see": ["HP 25 / 60"], "gone": ["HP 15 / 60"]}
+  ]
+}

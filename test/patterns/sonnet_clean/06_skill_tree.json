@@ -1,0 +1,8 @@
+{"first": ["スキルツリー / Skill Tree", "スキルポイント / Skill points: 4", "斬撃 / Slash", "ダッシュ / Dash", "回転斬り / Whirlwind", "瞬間移動 / Blink", "奥義 / Ultimate", "習得可能 / Available: 1 SP", "ロック中 / Locked"],
+ "steps": [
+  {"do": "click", "on": "斬撃 / Slash", "see": ["スキルポイント / Skill points: 3", "習得済み / Learned", "習得 / Learned: 斬撃 / Slash", "習得可能 / Available: 2 SP"], "gone": ["スキルポイント / Skill points: 4"]},
+  {"do": "click", "on": "回転斬り / Whirlwind", "see": ["スキルポイント / Skill points: 1", "習得 / Learned: 回転斬り / Whirlwind"], "gone": ["スキルポイント / Skill points: 3", "習得 / Learned: 斬撃 / Slash"]},
+  {"do": "click", "on": "奥義 / Ultimate", "see": ["まだ習得できません / Not learnable yet", "ロック中 / Locked"], "gone": ["習得 / Learned: 回転斬り / Whirlwind"]},
+  {"do": "click", "on": "ダッシュ / Dash", "see": ["スキルポイント / Skill points: 0", "習得 / Learned: ダッシュ / Dash", "習得可能 / Available: 2 SP"], "gone": ["まだ習得できません / Not learnable yet", "スキルポイント / Skill points: 1"]},
+  {"do": "click", "on": "瞬間移動 / Blink", "see": ["ポイント不足 / Not enough points", "スキルポイント / Skill points: 0"], "gone": ["習得 / Learned: ダッシュ / Dash"]}
+ ]}

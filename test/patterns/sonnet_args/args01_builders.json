@@ -1,0 +1,15 @@
+{
+  "first": ["ロビー / Lobby", "Players: 4 / 8", "準備完了 / Ready", "Ping 32ms", "マップ / Map: Harbor", "ルール / Rules: Classic", "ヒント / Tip", "状態: 待機中 / Idle", "更新 / Refresh", "リセット / Reset"],
+  "steps": [
+    {"do": "wait", "sec": 3, "see": ["状態: 接続完了 / Connected"], "gone": ["状態: 待機中 / Idle"]},
+    {"do": "click", "on": "更新 / Refresh", "see": ["状態: 更新 1 回 / Refreshed x1"], "gone": ["状態: 接続完了 / Connected"]},
+    {"do": "click", "on": "更新 / Refresh", "see": ["状態: 更新 2 回 / Refreshed x2"], "gone": ["状態: 更新 1 回 / Refreshed x1"]},
+    {"do": "click", "on": "リセット / Reset", "see": ["状態: リセット / Reset"], "gone": ["状態: 更新 2 回 / Refreshed x2"]}
+  ],
+  "rects": [
+    {"hex": "#1B2A41", "x": 560, "y": 200, "w": 800, "h": 600, "why": "panel background, canvas slot at (560,200), SizeToContent with DefaultDesiredSize 800x600"},
+    {"hex": "#324A5F", "x": 560, "y": 200, "w": 800, "h": 80, "why": "header bar over the panel, DefaultDesiredSize 800x80"},
+    {"hex": "#F4B942", "x": 540, "y": 200, "w": 20, "h": 600, "why": "accent strip left of the panel, DefaultDesiredSize 20x600"},
+    {"hex": "#CCC9DC", "x": 560, "y": 700, "w": 800, "h": 8, "why": "divider line, DefaultDesiredSize 800x8"}
+  ]
+}

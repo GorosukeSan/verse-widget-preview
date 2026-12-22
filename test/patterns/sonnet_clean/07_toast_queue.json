@@ -1,0 +1,7 @@
+{"first": ["> ようこそ / Welcome!"],
+ "steps": [
+  {"do": "wait", "sec": 3.0, "see": ["> ようこそ / Welcome!", "> クエスト開始 / Quest started", "> アイテム入手 / Item acquired"], "gone": ["> レベルアップ / Level up!"]},
+  {"do": "wait", "sec": 1.0, "see": ["> クエスト開始 / Quest started", "> アイテム入手 / Item acquired", "> レベルアップ / Level up!"], "gone": ["> ようこそ / Welcome!"]},
+  {"do": "wait", "sec": 2.0, "see": ["> レベルアップ / Level up!", "> 実績解除 / Achievement unlocked"], "gone": ["> クエスト開始 / Quest started", "> アイテム入手 / Item acquired"]},
+  {"do": "wait", "sec": 3.0, "see": [], "gone": ["> レベルアップ / Level up!", "> 実績解除 / Achievement unlocked"]}
+ ]}

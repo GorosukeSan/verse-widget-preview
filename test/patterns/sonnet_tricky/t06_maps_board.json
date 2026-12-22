@@ -1,0 +1,8 @@
+{"first": ["スコア表 / Board", "Ann: 3,5 (8)", "Bo: 4 (4)", "Cy: - (0)", "Total: 12", "Top: Ann", "Grid: (0,0)=A (1,0)=B", "Stars: 0", "Ann +4", "Add Dee", "Drop Bo", "Star", "Reset"],
+ "steps": [
+  {"do": "click", "on": "Ann +4", "see": ["Ann: 3,5,4 (12)", "Bo: 4 (4)", "Cy: - (0)", "Total: 16", "Top: Ann"], "gone": ["Ann: 3,5 (8)", "Total: 12"]},
+  {"do": "click", "on": "Add Dee", "see": ["Dee: 9,9 (18)", "Total: 34", "Top: Dee", "Grid: (0,0)=A (1,0)=B (2,1)=D"], "gone": ["Top: Ann", "Total: 16", "Grid: (0,0)=A (1,0)=B"]},
+  {"do": "click", "on": "Drop Bo", "see": ["Ann: 3,5,4 (12)", "Cy: - (0)", "Dee: 9,9 (18)", "Total: 30", "Top: Dee", "Grid: (0,0)=A (2,1)=D"], "gone": ["Bo: 4 (4)", "Total: 34", "Grid: (0,0)=A (1,0)=B (2,1)=D"]},
+  {"do": "click", "on": "Star", "see": ["Stars: 1", "Dee: 9,9 (18)"], "gone": ["Stars: 0"]},
+  {"do": "click", "on": "Reset", "see": ["Ann: 3,5 (8)", "Bo: 4 (4)", "Cy: - (0)", "Total: 12", "Top: Ann", "Grid: (0,0)=A (1,0)=B", "Stars: 1"], "gone": ["Ann: 3,5,4 (12)", "Dee: 9,9 (18)", "Total: 30", "Top: Dee", "Grid: (0,0)=A (2,1)=D"]}
+ ]}

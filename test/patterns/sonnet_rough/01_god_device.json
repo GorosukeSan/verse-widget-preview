@@ -1,0 +1,80 @@
+{
+ "first": [
+  "コイン / Coins: 100",
+  "剣 Sword: 0  盾 Shield: 0",
+  "ショップ Shop"
+ ],
+ "steps": [
+  {
+   "do": "click",
+   "on": "ショップ Shop",
+   "see": [
+    "ショップ / SHOP",
+    "剣を買う Buy Sword (30)",
+    "盾を買う Buy Shield (50)",
+    "閉じる Close"
+   ],
+   "gone": []
+  },
+  {
+   "do": "click",
+   "on": "剣を買う Buy Sword (30)",
+   "see": [
+    "コイン / Coins: 70",
+    "剣 Sword: 1  盾 Shield: 0",
+    "確認 / Confirm",
+    "剣を買いました / Bought a sword",
+    "OK"
+   ],
+   "gone": [
+    "コイン / Coins: 100",
+    "剣 Sword: 0  盾 Shield: 0"
+   ]
+  },
+  {
+   "do": "click",
+   "on": "OK",
+   "see": [],
+   "gone": [
+    "確認 / Confirm",
+    "剣を買いました / Bought a sword",
+    "OK"
+   ]
+  },
+  {
+   "do": "click",
+   "on": "盾を買う Buy Shield (50)",
+   "see": [
+    "コイン / Coins: 20",
+    "剣 Sword: 1  盾 Shield: 1",
+    "確認 / Confirm",
+    "盾を買いました / Bought a shield",
+    "OK"
+   ],
+   "gone": [
+    "コイン / Coins: 70",
+    "剣 Sword: 1  盾 Shield: 0"
+   ]
+  },
+  {
+   "do": "click",
+   "on": "OK",
+   "see": [],
+   "gone": [
+    "確認 / Confirm",
+    "盾を買いました / Bought a shield",
+    "OK"
+   ]
+  },
+  {
+   "do": "click",
+   "on": "剣を買う Buy Sword (30)",
+   "see": [
+    "確認 / Confirm",
+    "コインが足りません / Not enough coins",
+    "OK"
+   ],
+   "gone": []
+  }
+ ]
+}

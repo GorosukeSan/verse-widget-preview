@@ -1,0 +1,55 @@
+{
+ "first": [
+  "color default=32.000000,32.000000",
+  "color set=64.000000,20.000000",
+  "color minus=-5.000000,0.000000",
+  "color init=120.000000,12.500000",
+  "color copy=120.000000,12.500000",
+  "color opacity=ok",
+  "color same=yes",
+  "text default=[] 32.000000 1.000000",
+  "text black=yes",
+  "shadow default=ok none",
+  "text set=[日本語] 48.000000 0.500000",
+  "text enum=yes yes",
+  "shadow set=2.000000,3.000000",
+  "shadow clear=none",
+  "slider default=1.000000 0.000000 1.000000 ok",
+  "slider set=5.000000 2.000000",
+  "slider over=10.000000",
+  "slider max down=5.000000 8.000000",
+  "slider min up=6.000000 6.000000 8.000000",
+  "slider step minus=0.000000",
+  "parent alone=none",
+  "parent in=same",
+  "root off screen=none",
+  "parent out=none",
+  "vis=yes",
+  "enabled=on off",
+  "root on screen=same"
+ ],
+ "steps": [],
+ "rects": [
+  {
+   "hex": "#3CB44B",
+   "x": 1000,
+   "y": 100,
+   "w": 400,
+   "h": 50
+  },
+  {
+   "hex": "#E6194B",
+   "x": 1000,
+   "y": 300,
+   "w": 60,
+   "h": 70
+  },
+  {
+   "hex": "#4363D8",
+   "x": 1460,
+   "y": 580,
+   "w": 40,
+   "h": 40
+  }
+ ]
+}

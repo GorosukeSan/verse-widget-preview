@@ -1,0 +1,9 @@
+{"first": ["プロジェクト / Tree", "Units: Auto", "▼ Project", "▼ src", "• main.verse (1.5 KB)", "• util.verse (20.0 KB)", "▼ docs", "• readme (900 B)", "× secret (locked / 権限なし)", "Files: 3", "Total: 22.4 KB", "Largest: util.verse", "Units", "Toggle src", "Toggle docs"],
+ "steps": [
+  {"do": "click", "on": "Units", "see": ["Units: Bytes", "• main.verse (1536 B)", "• util.verse (20480 B)", "• readme (900 B)", "Total: 22916 B"], "gone": ["Units: Auto", "• main.verse (1.5 KB)", "• util.verse (20.0 KB)", "Total: 22.4 KB"]},
+  {"do": "click", "on": "Units", "see": ["Units: KB", "• main.verse (1.5 KB)", "• util.verse (20.0 KB)", "• readme (0.9 KB)", "Total: 22.4 KB"], "gone": ["Units: Bytes", "• main.verse (1536 B)", "• util.verse (20480 B)", "• readme (900 B)", "Total: 22916 B"]},
+  {"do": "click", "on": "Toggle src", "see": ["▶ src", "▼ docs", "• readme (0.9 KB)", "Files: 3", "Largest: util.verse"], "gone": ["▼ src", "• main.verse (1.5 KB)", "• util.verse (20.0 KB)"]},
+  {"do": "click", "on": "Toggle docs", "see": ["▶ src", "▶ docs", "× secret (locked / 権限なし)"], "gone": ["▼ docs", "• readme (0.9 KB)"]},
+  {"do": "click", "on": "Toggle src", "see": ["▼ src", "• main.verse (1.5 KB)", "• util.verse (20.0 KB)", "▶ docs"], "gone": ["▶ src"]},
+  {"do": "click", "on": "Units", "see": ["Units: Auto", "• main.verse (1.5 KB)", "• util.verse (20.0 KB)", "Total: 22.4 KB"], "gone": ["Units: KB"]}
+ ]}

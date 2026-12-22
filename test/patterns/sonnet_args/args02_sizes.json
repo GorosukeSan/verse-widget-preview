@@ -1,0 +1,10 @@
+{
+  "first": ["ステータス / Status Bars", "スタミナ / Stamina 50%", "幅 / Width: 300", "Box 120 x 80", "読込 / Loading 20%", "- 25%", "+ 25%", "Box 大きく / Bigger", "Box 小さく / Smaller"],
+  "steps": [
+    {"do": "click", "on": "+ 25%", "see": ["スタミナ / Stamina 75%", "幅 / Width: 450"], "gone": ["スタミナ / Stamina 50%", "幅 / Width: 300"]},
+    {"do": "click", "on": "Box 大きく / Bigger", "see": ["Box 160 x 100"], "gone": ["Box 120 x 80"]},
+    {"do": "click", "on": "- 25%", "see": ["スタミナ / Stamina 50%", "幅 / Width: 300"], "gone": ["スタミナ / Stamina 75%", "幅 / Width: 450"]},
+    {"do": "wait", "sec": 5, "see": ["読込完了 / Loaded"], "gone": ["読込 / Loading 20%"]},
+    {"do": "click", "on": "Box 小さく / Smaller", "see": ["Box 120 x 80"], "gone": ["Box 160 x 100"]}
+  ]
+}

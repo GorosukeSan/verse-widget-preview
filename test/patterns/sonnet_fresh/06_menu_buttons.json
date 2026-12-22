@@ -1,0 +1,8 @@
+{"first": ["ステージ選択 Stage Select", "草原 Plains", "砂漠 Desert", "氷山 Glacier", "火山 Volcano", "ステージにカーソルを合わせてください", "選択中 Selected: なし", "出発 Start"],
+ "steps": [
+  {"do": "hover", "on": "砂漠 Desert", "see": ["砂漠 Desert - 暑さと流砂に注意"], "gone": ["ステージにカーソルを合わせてください"]},
+  {"do": "click", "on": "砂漠 Desert", "see": ["✔ 砂漠 Desert", "選択中 Selected: 砂漠 Desert"], "gone": ["選択中 Selected: なし", "砂漠 Desert"]},
+  {"do": "unhover", "on": "✔ 砂漠 Desert", "see": ["ステージにカーソルを合わせてください", "✔ 砂漠 Desert"], "gone": ["砂漠 Desert - 暑さと流砂に注意"]},
+  {"do": "click", "on": "氷山 Glacier", "see": ["✔ 氷山 Glacier", "選択中 Selected: 氷山 Glacier", "砂漠 Desert"], "gone": ["✔ 砂漠 Desert", "選択中 Selected: 砂漠 Desert", "氷山 Glacier"]},
+  {"do": "click", "on": "出発 Start", "see": ["氷山 Glacier へ出発します!"], "gone": []}
+ ]}

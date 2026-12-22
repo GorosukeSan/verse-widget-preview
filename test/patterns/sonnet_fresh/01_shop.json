@@ -1,0 +1,9 @@
+{"opens": "trigger_device OpenTrigger triggered (or button_device ExtraOpenButton pressed) by a player; UI described for that player",
+ "first": ["ショップ / Item Shop", "所持金: 300 G", "ポーション  -  50 G", "Iron Sword  -  120 G", "シールド  -  90 G", "購入 50G", "購入 120G", "購入 90G", "アイテムを選んでください", "閉じる"],
+ "steps": [
+  {"do": "click", "on": "購入 120G", "see": ["所持金: 180 G", "Iron Sword を購入しました!"], "gone": ["所持金: 300 G", "アイテムを選んでください"]},
+  {"do": "click", "on": "購入 90G", "see": ["所持金: 90 G", "シールド を購入しました!"], "gone": ["所持金: 180 G", "Iron Sword を購入しました!"]},
+  {"do": "click", "on": "購入 120G", "see": ["ゴールドが足りません (Not enough gold)", "所持金: 90 G"], "gone": ["シールド を購入しました!"]},
+  {"do": "click", "on": "購入 50G", "see": ["所持金: 40 G", "ポーション を購入しました!"], "gone": ["ゴールドが足りません (Not enough gold)", "所持金: 90 G"]},
+  {"do": "click", "on": "閉じる", "see": [], "gone": ["ショップ / Item Shop", "所持金: 40 G", "閉じる", "購入 50G", "購入 120G", "購入 90G"]}
+ ]}

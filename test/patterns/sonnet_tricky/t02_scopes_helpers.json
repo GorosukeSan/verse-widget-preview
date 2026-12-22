@@ -1,0 +1,8 @@
+{"first": ["[ステータス / Stats]", "<Lv 001>", "Double: 2", "Even: いいえ / No", "Avg: 5.00", "Count: 3", "Range: 2..9", "Level Up", "Add Score", "Reset"],
+ "steps": [
+  {"do": "click", "on": "Level Up", "see": ["<Lv 002>", "Double: 4", "Even: はい / Yes", "Avg: 5.00", "Count: 3", "Range: 2..9"], "gone": ["<Lv 001>", "Double: 2", "Even: いいえ / No"]},
+  {"do": "click", "on": "Add Score", "see": ["Avg: 5.75", "Count: 4", "Range: 2..9"], "gone": ["Avg: 5.00", "Count: 3"]},
+  {"do": "click", "on": "Level Up", "see": ["<Lv 003>", "Double: 6", "Even: いいえ / No"], "gone": ["<Lv 002>", "Double: 4", "Even: はい / Yes"]},
+  {"do": "click", "on": "Add Score", "see": ["Avg: 7.00", "Count: 5", "Range: 2..12"], "gone": ["Avg: 5.75", "Count: 4", "Range: 2..9"]},
+  {"do": "click", "on": "Reset", "see": ["<Lv 001>", "Double: 2", "Even: いいえ / No", "Avg: 5.00", "Count: 3", "Range: 2..9"], "gone": ["<Lv 003>", "Double: 6", "Avg: 7.00", "Count: 5", "Range: 2..12"]}
+ ]}

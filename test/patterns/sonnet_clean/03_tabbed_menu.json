@@ -1,0 +1,7 @@
+{"first": ["メニュー / Menu", "[ ステータス / Status ]", "持ち物 / Items", "設定 / Settings", "レベル / Level: 12", "体力 / HP: 340 / 500"],
+ "steps": [
+  {"do": "click", "on": "持ち物 / Items", "see": ["[ 持ち物 / Items ]", "ステータス / Status", "ポーション / Potion x3", "古い鍵 / Old Key x1"], "gone": ["[ ステータス / Status ]", "レベル / Level: 12", "体力 / HP: 340 / 500"]},
+  {"do": "click", "on": "設定 / Settings", "see": ["[ 設定 / Settings ]", "サウンド / Sound", "オン / On"], "gone": ["ポーション / Potion x3", "古い鍵 / Old Key x1", "[ 持ち物 / Items ]"]},
+  {"do": "click", "on": "オン / On", "see": ["オフ / Off"], "gone": ["オン / On"]},
+  {"do": "click", "on": "ステータス / Status", "see": ["[ ステータス / Status ]", "レベル / Level: 12", "体力 / HP: 340 / 500"], "gone": ["サウンド / Sound", "オフ / Off", "[ 設定 / Settings ]"]}
+ ]}

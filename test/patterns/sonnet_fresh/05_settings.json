@@ -1,0 +1,7 @@
+{"first": ["設定 Settings", "音楽 Music: 80%", "効果音 SFX: 70%", "感度 Sensitivity: 50%", "字幕 Subtitles: ON", "振動 Vibration: OFF", "静かなプリセット", "初期値に戻す", "合計音量の目安 80% / 70%", "変更は自動で保存されます"],
+ "steps": [
+  {"do": "click", "on": "字幕 Subtitles: ON", "see": ["字幕 Subtitles: OFF"], "gone": ["字幕 Subtitles: ON"]},
+  {"do": "click", "on": "振動 Vibration: OFF", "see": ["振動 Vibration: ON"], "gone": ["振動 Vibration: OFF"]},
+  {"do": "click", "on": "静かなプリセット", "see": ["音楽 Music: 20%", "効果音 SFX: 30%", "感度 Sensitivity: 50%", "合計音量の目安 20% / 30%"], "gone": ["音楽 Music: 80%", "効果音 SFX: 70%", "合計音量の目安 80% / 70%"]},
+  {"do": "click", "on": "初期値に戻す", "see": ["音楽 Music: 80%", "効果音 SFX: 70%", "合計音量の目安 80% / 70%", "字幕 Subtitles: ON", "振動 Vibration: OFF"], "gone": ["音楽 Music: 20%", "効果音 SFX: 30%", "字幕 Subtitles: OFF", "振動 Vibration: ON", "合計音量の目安 20% / 30%"]}
+ ]}

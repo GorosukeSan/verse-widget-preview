@@ -1,0 +1,69 @@
+{
+ "first": [
+  "道具屋 / ITEM SHOP",
+  "所持金 Gold: 100",
+  "ポーション Potion  価格 Price: 10  在庫 Stock: 3",
+  "エーテル Ether  価格 Price: 25  在庫 Stock: 2",
+  "ハイポーション Hi-Potion  価格 Price: 40  在庫 Stock: 1",
+  "万能薬 Elixir  価格 Price: 90  在庫 Stock: 1",
+  "買う Buy ポーション Potion",
+  "買う Buy エーテル Ether",
+  "買う Buy ハイポーション Hi-Potion",
+  "買う Buy 万能薬 Elixir",
+  "所持品 Owned: なし none",
+  "いらっしゃい / Welcome!"
+ ],
+ "steps": [
+  {
+   "do": "click",
+   "on": "買う Buy ポーション Potion",
+   "see": [
+    "所持金 Gold: 90",
+    "ポーション Potion  価格 Price: 10  在庫 Stock: 2",
+    "所持品 Owned: ポーション Potion x1",
+    "購入 Bought: ポーション Potion - HPを回復 Restores HP"
+   ],
+   "gone": [
+    "所持金 Gold: 100",
+    "ポーション Potion  価格 Price: 10  在庫 Stock: 3",
+    "所持品 Owned: なし none",
+    "いらっしゃい / Welcome!"
+   ]
+  },
+  {
+   "do": "click",
+   "on": "買う Buy 万能薬 Elixir",
+   "see": [
+    "所持金 Gold: 0",
+    "万能薬 Elixir  価格 Price: 90  在庫 Stock: 0",
+    "所持品 Owned: ポーション Potion x1 万能薬 Elixir x1",
+    "購入 Bought: 万能薬 Elixir - 全回復 Full restore"
+   ],
+   "gone": [
+    "所持金 Gold: 90",
+    "万能薬 Elixir  価格 Price: 90  在庫 Stock: 1",
+    "購入 Bought: ポーション Potion - HPを回復 Restores HP"
+   ]
+  },
+  {
+   "do": "click",
+   "on": "買う Buy 万能薬 Elixir",
+   "see": [
+    "売り切れ / Sold out: 万能薬 Elixir"
+   ],
+   "gone": [
+    "購入 Bought: 万能薬 Elixir - 全回復 Full restore"
+   ]
+  },
+  {
+   "do": "click",
+   "on": "買う Buy エーテル Ether",
+   "see": [
+    "お金が足りません / Not enough gold"
+   ],
+   "gone": [
+    "売り切れ / Sold out: 万能薬 Elixir"
+   ]
+  }
+ ]
+}

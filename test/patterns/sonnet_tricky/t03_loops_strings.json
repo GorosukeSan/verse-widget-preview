@@ -1,0 +1,8 @@
+{"first": ["配列ラボ / Array Lab", "Nums: 7 12 5 20 9 14", "Even: 12 20 14", "Idx>1: 2:5 3:20 4:9 5:14", "Find 20: 3", "Avg: 11", "Table: 1x2=2 1x3=3 2x3=6", "Rev: dlroW olleH", "Alt: HloWrd", "Clock: 01:02:05", "Rotate", "Insert 99 at 2", "Remove first", "+1000 s", "Reset"],
+ "steps": [
+  {"do": "click", "on": "Rotate", "see": ["Nums: 12 5 20 9 14 7", "Even: 12 20 14", "Idx>1: 2:20 3:9 4:14 5:7", "Find 20: 2", "Avg: 11"], "gone": ["Nums: 7 12 5 20 9 14", "Idx>1: 2:5 3:20 4:9 5:14", "Find 20: 3"]},
+  {"do": "click", "on": "Insert 99 at 2", "see": ["Nums: 12 5 99 20 9 14 7", "Idx>1: 2:99 3:20 4:9 5:14 6:7", "Find 20: 3", "Avg: 24"], "gone": ["Nums: 12 5 20 9 14 7", "Avg: 11", "Find 20: 2"]},
+  {"do": "click", "on": "Remove first", "see": ["Nums: 5 99 20 9 14 7", "Even: 20 14", "Idx>1: 2:20 3:9 4:14 5:7", "Find 20: 2", "Avg: 26"], "gone": ["Nums: 12 5 99 20 9 14 7", "Even: 12 20 14", "Avg: 24"]},
+  {"do": "click", "on": "+1000 s", "see": ["Clock: 01:18:45", "Nums: 5 99 20 9 14 7"], "gone": ["Clock: 01:02:05"]},
+  {"do": "click", "on": "Reset", "see": ["Nums: 7 12 5 20 9 14", "Even: 12 20 14", "Idx>1: 2:5 3:20 4:9 5:14", "Find 20: 3", "Avg: 11", "Clock: 01:02:05"], "gone": ["Nums: 5 99 20 9 14 7", "Even: 20 14", "Avg: 26", "Clock: 01:18:45"]}
+ ]}

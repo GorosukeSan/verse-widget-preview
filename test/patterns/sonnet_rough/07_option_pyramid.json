@@ -1,0 +1,73 @@
+{
+ "first": [
+  "未読 NEW",
+  "メンテナンスのお知らせ / Maintenance",
+  "今夜 2:00 に停止します / Servers stop at 2:00 tonight",
+  "次へ Next",
+  "既読 Mark read",
+  "詳細 Details"
+ ],
+ "steps": [
+  {
+   "do": "click",
+   "on": "詳細 Details",
+   "see": [
+    "所要時間 約1時間 / About 1 hour"
+   ],
+   "gone": []
+  },
+  {
+   "do": "click",
+   "on": "既読 Mark read",
+   "see": [],
+   "gone": [
+    "未読 NEW"
+   ]
+  },
+  {
+   "do": "click",
+   "on": "次へ Next",
+   "see": [
+    "未読 NEW",
+    "新アイテム追加 / New items",
+    "ショップを確認! / Check the shop!",
+    "期間限定 / Limited time"
+   ],
+   "gone": [
+    "メンテナンスのお知らせ / Maintenance",
+    "今夜 2:00 に停止します / Servers stop at 2:00 tonight",
+    "所要時間 約1時間 / About 1 hour"
+   ]
+  },
+  {
+   "do": "click",
+   "on": "次へ Next",
+   "see": [
+    "未読 NEW",
+    "イベント開催 / Event",
+    "週末はボーナス2倍 / Double bonus this weekend",
+    "金曜 18:00 から / From Friday 18:00"
+   ],
+   "gone": [
+    "新アイテム追加 / New items",
+    "ショップを確認! / Check the shop!",
+    "期間限定 / Limited time"
+   ]
+  },
+  {
+   "do": "click",
+   "on": "次へ Next",
+   "see": [
+    "メンテナンスのお知らせ / Maintenance",
+    "今夜 2:00 に停止します / Servers stop at 2:00 tonight",
+    "所要時間 約1時間 / About 1 hour"
+   ],
+   "gone": [
+    "未読 NEW",
+    "イベント開催 / Event",
+    "週末はボーナス2倍 / Double bonus this weekend",
+    "金曜 18:00 から / From Friday 18:00"
+   ]
+  }
+ ]
+}

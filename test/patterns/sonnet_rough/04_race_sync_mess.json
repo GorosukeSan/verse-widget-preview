@@ -1,0 +1,87 @@
+{
+ "first": [
+  "読込中 / Loading...",
+  "A: 待機 waiting",
+  "B: 待機 waiting",
+  "スコア Score: 0"
+ ],
+ "steps": [
+  {
+   "do": "wait",
+   "sec": 3,
+   "see": [
+    "準備完了 / Ready",
+    "A: 完了 loaded",
+    "B: 完了 loaded",
+    "開始 Start"
+   ],
+   "gone": [
+    "読込中 / Loading...",
+    "A: 待機 waiting",
+    "B: 待機 waiting"
+   ]
+  },
+  {
+   "do": "click",
+   "on": "開始 Start",
+   "see": [
+    "開始まで 3 / Starting in 3",
+    "キャンセル Cancel"
+   ],
+   "gone": [
+    "準備完了 / Ready",
+    "開始 Start"
+   ]
+  },
+  {
+   "do": "click",
+   "on": "キャンセル Cancel",
+   "see": [
+    "キャンセル / Cancelled",
+    "開始 Start"
+   ],
+   "gone": [
+    "開始まで 3 / Starting in 3",
+    "キャンセル Cancel"
+   ]
+  },
+  {
+   "do": "click",
+   "on": "開始 Start",
+   "see": [
+    "開始まで 3 / Starting in 3",
+    "キャンセル Cancel"
+   ],
+   "gone": [
+    "キャンセル / Cancelled",
+    "開始 Start"
+   ]
+  },
+  {
+   "do": "wait",
+   "sec": 4.5,
+   "see": [
+    "GO! ゲーム開始 / Game on!",
+    "スコア Score: 10"
+   ],
+   "gone": [
+    "開始まで 3 / Starting in 3",
+    "キャンセル Cancel",
+    "スコア Score: 0"
+   ]
+  },
+  {
+   "do": "wait",
+   "sec": 3,
+   "see": [
+    "終了 / Finished! 合計 Total: 30",
+    "スコア Score: 30",
+    "開始 Start"
+   ],
+   "gone": [
+    "GO! ゲーム開始 / Game on!",
+    "スコア Score: 10"
+   ]
+  }
+ ]
+}

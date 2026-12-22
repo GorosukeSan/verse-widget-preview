@@ -1,0 +1,10 @@
+{
+  "first": ["クエスト掲示板 / Quest Board", "薬草集め / Herbs", "ゴブリン退治 / Goblins", "護衛 / Escort", "選択 / Selected: なし / None", "報酬 / Reward: -", "受注 / Accepted: 0", "合計 / Total: 0G", "受ける / Accept", "表示切替 / Style"],
+  "steps": [
+    {"do": "click", "on": "ゴブリン退治 / Goblins", "see": ["選択 / Selected: ゴブリン退治 / Goblins", "報酬 / Reward: 250G"], "gone": ["選択 / Selected: なし / None", "報酬 / Reward: -"]},
+    {"do": "click", "on": "受ける / Accept", "see": ["受注 / Accepted: 1", "合計 / Total: 250G"], "gone": ["受注 / Accepted: 0", "合計 / Total: 0G"]},
+    {"do": "click", "on": "表示切替 / Style", "see": ["★ x1", "報酬 / Reward: 250 ゴールド / gold", "合計 / Total: 250 ゴールド / gold"], "gone": ["受注 / Accepted: 1", "報酬 / Reward: 250G", "合計 / Total: 250G"]},
+    {"do": "click", "on": "薬草集め / Herbs", "see": ["選択 / Selected: 薬草集め / Herbs", "報酬 / Reward: 100 ゴールド / gold"], "gone": ["選択 / Selected: ゴブリン退治 / Goblins", "報酬 / Reward: 250 ゴールド / gold"]},
+    {"do": "click", "on": "受ける / Accept", "see": ["★ x2", "合計 / Total: 350 ゴールド / gold"], "gone": ["★ x1", "合計 / Total: 250 ゴールド / gold"]}
+  ]
+}

@@ -1,0 +1,82 @@
+{
+ "first": [
+  "星のパズル / STAR PUZZLE",
+  "スタート Start",
+  "設定 Settings",
+  "クレジット Credits",
+  "ヒント: 設定で難易度を変えられます / Hint: change difficulty in Settings",
+  "はじめての方へ / New here? Welcome!"
+ ],
+ "steps": [
+  {
+   "do": "click",
+   "on": "設定 Settings",
+   "see": [
+    "設定 / SETTINGS",
+    "サウンド: オン Sound: ON",
+    "難易度: ふつう Normal",
+    "ヒント: オン Hint: ON",
+    "戻る Back",
+    "ヒント: 設定で難易度を変えられます / Hint: change difficulty in Settings"
+   ],
+   "gone": [
+    "星のパズル / STAR PUZZLE",
+    "スタート Start",
+    "設定 Settings",
+    "クレジット Credits",
+    "はじめての方へ / New here? Welcome!"
+   ]
+  },
+  {
+   "do": "click",
+   "on": "難易度: ふつう Normal",
+   "see": [
+    "難易度: むずかしい Hard"
+   ],
+   "gone": [
+    "難易度: ふつう Normal",
+    "ヒント: 設定で難易度を変えられます / Hint: change difficulty in Settings"
+   ]
+  },
+  {
+   "do": "click",
+   "on": "戻る Back",
+   "see": [
+    "星のパズル / STAR PUZZLE",
+    "スタート Start",
+    "ヒント: 設定で難易度を変えられます / Hint: change difficulty in Settings"
+   ],
+   "gone": [
+    "設定 / SETTINGS",
+    "難易度: むずかしい Hard",
+    "はじめての方へ / New here? Welcome!"
+   ]
+  },
+  {
+   "do": "click",
+   "on": "スタート Start",
+   "see": [
+    "プレイ中 / Playing: むずかしい Hard",
+    "メニューへ Menu"
+   ],
+   "gone": [
+    "星のパズル / STAR PUZZLE",
+    "スタート Start",
+    "ヒント: 設定で難易度を変えられます / Hint: change difficulty in Settings"
+   ]
+  },
+  {
+   "do": "click",
+   "on": "メニューへ Menu",
+   "see": [
+    "星のパズル / STAR PUZZLE",
+    "スタート Start"
+   ],
+   "gone": [
+    "プレイ中 / Playing: むずかしい Hard",
+    "メニューへ Menu",
+    "ヒント: 設定で難易度を変えられます / Hint: change difficulty in Settings"
+   ]
+  }
+ ]
+}

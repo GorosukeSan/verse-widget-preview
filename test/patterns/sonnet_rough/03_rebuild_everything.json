@@ -1,0 +1,91 @@
+{
+ "first": [
+  "クエスト一覧 / Quest Board",
+  "薬草を集める Gather herbs",
+  "スライムを倒す Defeat slimes",
+  "村へ手紙を届ける Deliver the letter",
+  "完了 Done",
+  "達成 Progress: 0 / 3",
+  "クエスト追加 Add quest",
+  "リセット Reset"
+ ],
+ "steps": [
+  {
+   "do": "click",
+   "on": "完了 Done",
+   "see": [
+    "薬草を集める Gather herbs (済 Cleared)",
+    "達成 Progress: 1 / 3"
+   ],
+   "gone": [
+    "薬草を集める Gather herbs",
+    "達成 Progress: 0 / 3"
+   ]
+  },
+  {
+   "do": "click",
+   "on": "クエスト追加 Add quest",
+   "see": [
+    "宝を探す Find treasure #1",
+    "達成 Progress: 1 / 4"
+   ],
+   "gone": [
+    "達成 Progress: 1 / 3"
+   ]
+  },
+  {
+   "do": "click",
+   "on": "完了 Done",
+   "see": [
+    "スライムを倒す Defeat slimes (済 Cleared)",
+    "達成 Progress: 2 / 4"
+   ],
+   "gone": [
+    "スライムを倒す Defeat slimes",
+    "達成 Progress: 1 / 4"
+   ]
+  },
+  {
+   "do": "click",
+   "on": "完了 Done",
+   "see": [
+    "村へ手紙を届ける Deliver the letter (済 Cleared)",
+    "達成 Progress: 3 / 4"
+   ],
+   "gone": [
+    "村へ手紙を届ける Deliver the letter",
+    "達成 Progress: 2 / 4"
+   ]
+  },
+  {
+   "do": "click",
+   "on": "完了 Done",
+   "see": [
+    "宝を探す Find treasure #1 (済 Cleared)",
+    "達成 Progress: 4 / 4",
+    "全部クリア! / All cleared!"
+   ],
+   "gone": [
+    "宝を探す Find treasure #1",
+    "完了 Done",
+    "達成 Progress: 3 / 4"
+   ]
+  },
+  {
+   "do": "click",
+   "on": "リセット Reset",
+   "see": [
+    "薬草を集める Gather herbs",
+    "スライムを倒す Defeat slimes",
+    "村へ手紙を届ける Deliver the letter",
+    "宝を探す Find treasure #1",
+    "達成 Progress: 0 / 4"
+   ],
+   "gone": [
+    "全部クリア! / All cleared!",
+    "達成 Progress: 4 / 4",
+    "薬草を集める Gather herbs (済 Cleared)"
+   ]
+  }
+ ]
+}

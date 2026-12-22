@@ -1,0 +1,50 @@
+{
+ "first": [
+  "次のマップを投票 / Vote for the next map",
+  "ひとつ選んでください / Pick one",
+  "森 / Forest: 0 票 / votes",
+  "砂漠 / Desert: 0 票 / votes",
+  "城 / Castle: 0 票 / votes",
+  "選ぶ / Pick",
+  "合計 / Total: 0"
+ ],
+ "steps": [
+  {
+   "do": "click",
+   "on": "選ぶ / Pick",
+   "see": [
+    "森 / Forest: 1 票 / votes",
+    "合計 / Total: 1",
+    "投票ありがとう / You voted: 森 / Forest"
+   ],
+   "gone": [
+    "森 / Forest: 0 票 / votes",
+    "合計 / Total: 0",
+    "ひとつ選んでください / Pick one"
+   ]
+  },
+  {
+   "do": "click",
+   "on": "選ぶ / Pick",
+   "see": [
+    "森 / Forest: 1 票 / votes",
+    "合計 / Total: 1"
+   ],
+   "gone": [
+    "森 / Forest: 0 票 / votes"
+   ]
+  },
+  {
+   "do": "wait",
+   "sec": 31,
+   "see": [],
+   "gone": [
+    "次のマップを投票 / Vote for the next map",
+    "森 / Forest: 1 票 / votes",
+    "合計 / Total: 1",
+    "選ぶ / Pick",
+    "投票ありがとう / You voted: 森 / Forest"
+   ]
+  }
+ ]
+}

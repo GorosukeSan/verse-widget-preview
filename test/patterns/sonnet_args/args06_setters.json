@@ -1,0 +1,11 @@
+{
+  "first": ["ウィジェット操作盤 / Widget Control Panel", "サンプル / Sample Text", "ターゲット / Target", "サイズ / Size: 24", "色 / Color: 白 / White", "不透明度 / Opacity: 100%", "揃え / Align: Left", "影 / Shadow: OFF", "はみ出し / Overflow: Clip", "値 / Value: 5 (0-10)", "有効 / Enabled: ON", "表示 / Visibility: Visible", "ボタン文言 / Button label: ターゲット / Target", "押下 / Presses: 0", "サイズ+4 / Size +4", "サイズ-4 / Size -4", "色 / Color", "透明度 / Opacity", "揃え / Align", "影 / Shadow", "はみ出し / Overflow", "範囲 0-10 / Range 0-10", "範囲 0-100 / Range 0-100", "値+1 / Value +1", "有効切替 / Enable", "表示切替 / Visibility", "名前変更 / Rename"],
+  "steps": [
+    {"do": "click", "on": "サイズ+4 / Size +4", "see": ["サイズ / Size: 28"], "gone": ["サイズ / Size: 24"]},
+    {"do": "click", "on": "透明度 / Opacity", "see": ["不透明度 / Opacity: 75%"], "gone": ["不透明度 / Opacity: 100%"]},
+    {"do": "click", "on": "影 / Shadow", "see": ["影 / Shadow: ON"], "gone": ["影 / Shadow: OFF"]},
+    {"do": "click", "on": "範囲 0-100 / Range 0-100", "see": ["値 / Value: 50 (0-100)"], "gone": ["値 / Value: 5 (0-10)"]},
+    {"do": "click", "on": "名前変更 / Rename", "see": ["押して / Press me", "ボタン文言 / Button label: 押して / Press me"], "gone": ["ターゲット / Target", "ボタン文言 / Button label: ターゲット / Target"]},
+    {"do": "click", "on": "押して / Press me", "see": ["押下 / Presses: 1"], "gone": ["押下 / Presses: 0"]}
+  ]
+}

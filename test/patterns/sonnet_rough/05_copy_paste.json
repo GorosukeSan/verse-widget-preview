@@ -1,0 +1,57 @@
+{
+ "first": [
+  "パーティ編成 / Pick your hero",
+  "騎士 Knight",
+  "HP: 120  ATK: 30",
+  "魔法使い Mage",
+  "HP: 60  ATK: 55",
+  "弓使い Archer",
+  "HP: 80  ATK: 40",
+  "僧侶 Healer",
+  "HP: 70  ATK: 15",
+  "盗賊 Thief",
+  "HP: 65  ATK: 35",
+  "未選択 Not picked",
+  "選ぶ Pick Knight",
+  "選ぶ Pick Mage",
+  "選ぶ Pick Archer",
+  "選ぶ Pick Healer",
+  "選ぶ Pick Thief",
+  "選択中 Selected: なし None"
+ ],
+ "steps": [
+  {
+   "do": "click",
+   "on": "選ぶ Pick Mage",
+   "see": [
+    "選択中 Selected: 魔法使い Mage",
+    "選択済み Picked"
+   ],
+   "gone": [
+    "選択中 Selected: なし None"
+   ]
+  },
+  {
+   "do": "click",
+   "on": "選ぶ Pick Thief",
+   "see": [
+    "選択中 Selected: 盗賊 Thief",
+    "選択済み Picked"
+   ],
+   "gone": [
+    "選択中 Selected: 魔法使い Mage"
+   ]
+  },
+  {
+   "do": "click",
+   "on": "選ぶ Pick Knight",
+   "see": [
+    "選択中 Selected: 騎士 Knight",
+    "選択済み Picked"
+   ],
+   "gone": [
+    "選択中 Selected: 盗賊 Thief"
+   ]
+  }
+ ]
+}

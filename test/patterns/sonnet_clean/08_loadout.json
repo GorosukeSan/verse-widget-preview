@@ -1,0 +1,7 @@
+{"first": ["ロードアウト / Loadout", "武器 / Weapon", "防具 / Armor", "鉄の剣 / Iron Sword", "氷の杖 / Frost Staff", "短弓 / Short Bow", "革の鎧 / Leather Armor", "鋼の鎧 / Steel Armor", "魔導衣 / Mage Robe", "攻 / ATK 12   防 / DEF 0", "攻 / ATK 18   防 / DEF 0", "攻 / ATK 9   防 / DEF 1", "攻 / ATK 0   防 / DEF 5", "攻 / ATK 0   防 / DEF 12", "攻 / ATK 4   防 / DEF 3", "装備中 / Equipped", "未装備 / Not equipped", "攻撃 / Attack: 12   防御 / Defense: 5"],
+ "steps": [
+  {"do": "click", "on": "氷の杖 / Frost Staff", "see": ["攻撃 / Attack: 18   防御 / Defense: 5", "装備中 / Equipped"], "gone": ["攻撃 / Attack: 12   防御 / Defense: 5"]},
+  {"do": "click", "on": "魔導衣 / Mage Robe", "see": ["攻撃 / Attack: 22   防御 / Defense: 3"], "gone": ["攻撃 / Attack: 18   防御 / Defense: 5"]},
+  {"do": "click", "on": "短弓 / Short Bow", "see": ["攻撃 / Attack: 13   防御 / Defense: 4"], "gone": ["攻撃 / Attack: 22   防御 / Defense: 3"]},
+  {"do": "click", "on": "鋼の鎧 / Steel Armor", "see": ["攻撃 / Attack: 9   防御 / Defense: 13"], "gone": ["攻撃 / Attack: 13   防御 / Defense: 4"]}
+ ]}

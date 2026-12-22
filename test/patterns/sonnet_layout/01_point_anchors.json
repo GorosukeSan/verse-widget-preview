@@ -1,0 +1,102 @@
+{
+ "first": [],
+ "steps": [],
+ "rects": [
+  {
+   "hex": "E6194B",
+   "x": 100,
+   "y": 50,
+   "w": 200,
+   "h": 80,
+   "why": "point anchor (0,0), Offsets = pos+size"
+  },
+  {
+   "hex": "3CB44B",
+   "x": 810.0,
+   "y": 490.0,
+   "w": 300,
+   "h": 100,
+   "why": "anchor 0.5/0.5: 960-150, 540-50 with Alignment 0.5"
+  },
+  {
+   "hex": "FFE119",
+   "x": 1750,
+   "y": 1000,
+   "w": 150,
+   "h": 60,
+   "why": "anchor (1,1), Alignment (1,1), offset -20: 1920-20-150, 1080-20-60"
+  },
+  {
+   "hex": "4363D8",
+   "x": 1760,
+   "y": 30,
+   "w": 120,
+   "h": 120,
+   "why": "anchor (1,0), Alignment (1,0): 1920-40-120"
+  },
+  {
+   "hex": "F58231",
+   "x": 60,
+   "y": 990,
+   "w": 80,
+   "h": 40,
+   "why": "anchor (0,1), Alignment (0,1): 1080-50-40"
+  },
+  {
+   "hex": "911EB4",
+   "x": 480.0,
+   "y": 270.0,
+   "w": 64,
+   "h": 64,
+   "why": "SizeToContent true: Offsets size ignored, desired 64x64 at 0.25*1920, 0.25*1080"
+  },
+  {
+   "hex": "46F0F0",
+   "x": 1400.0,
+   "y": 510.0,
+   "w": 100,
+   "h": 50,
+   "why": "anchor (0.75,0.5) +10,+20, Alignment (0.5,1.0): x-50, y-50"
+  },
+  {
+   "hex": "F032E6",
+   "x": 0,
+   "y": 0,
+   "w": 40,
+   "h": 40,
+   "why": "canvas_slot with only Widget: anchors 0, offsets 0, SizeToContent true, desired 40x40"
+  },
+  {
+   "hex": "BCF60C",
+   "x": 700,
+   "y": 700,
+   "w": 200,
+   "h": 200,
+   "why": "ZOrder 1 listed first; rect unaffected by z"
+  },
+  {
+   "hex": "FABEBE",
+   "x": 800,
+   "y": 750,
+   "w": 200,
+   "h": 200,
+   "why": "ZOrder 0 listed second, drawn under the first one"
+  },
+  {
+   "hex": "008080",
+   "x": 910.0,
+   "y": 240.0,
+   "w": 100,
+   "h": 60,
+   "why": "SizeToContent, anchor (0.5,0.25), Alignment 0.5: 960-50, 270-30"
+  },
+  {
+   "hex": "E6BEFF",
+   "x": 1698.0,
+   "y": 510.0,
+   "w": 60,
+   "h": 60,
+   "why": "anchor (0.9,0.5): 1728-30, 540-30, Alignment 0.5"
+  }
+ ]
+}

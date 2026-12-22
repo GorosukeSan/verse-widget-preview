@@ -1,0 +1,9 @@
+{"first": ["並行処理 / Concurrency", "Status: Ready / 準備", "Ticks: 0", "Ticker: idle / 待機", "Race: ...", "Sync: ...", "Rush: ...", "Late: ...", "Hint: ...", "Start", "Stop"],
+ "steps": [
+  {"do": "click", "on": "Start", "see": ["Status: Running / 実行中", "Ticker: running / 動作中"], "gone": ["Status: Ready / 準備", "Ticker: idle / 待機"]},
+  {"do": "wait", "sec": 1.2, "see": ["Ticks: 1", "Race: fast"], "gone": ["Ticks: 0", "Race: ..."]},
+  {"do": "wait", "sec": 1.6, "see": ["Ticks: 2", "Sync: 4+6=10"], "gone": ["Ticks: 1", "Sync: ..."]},
+  {"do": "wait", "sec": 3.0, "see": ["Ticks: 5", "Rush: R1", "Late: R2 / 遅れて完了", "Status: Done / 完了", "Hint: Stop で止まる / Stop halts it"], "gone": ["Rush: ...", "Late: ...", "Hint: ...", "Status: Running / 実行中", "Ticks: 2"]},
+  {"do": "click", "on": "Stop", "see": ["Status: Stopped: user", "Ticker: stopped / 停止", "Ticks: 5"], "gone": ["Status: Done / 完了", "Ticker: running / 動作中"]},
+  {"do": "wait", "sec": 2.0, "see": ["Hint: またね / bye", "Ticks: 5"], "gone": ["Hint: Stop で止まる / Stop halts it"]}
+ ]}

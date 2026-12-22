@@ -1,0 +1,7 @@
+{"first": ["スコアボード / Scoreboard", "1. アキラ / Akira", "80 pt", "2. ハナ / Hana", "60 pt", "3. Ken", "40 pt", "4. あなた / You", "30 pt", "5. Mei", "20 pt"],
+ "steps": [
+  {"do": "wait", "sec": 2.5, "see": ["1. あなた / You", "100 pt", "2. アキラ / Akira", "3. ハナ / Hana", "4. Ken"], "gone": ["1. アキラ / Akira", "2. ハナ / Hana", "3. Ken", "4. あなた / You", "30 pt"]},
+  {"do": "wait", "sec": 2, "see": ["1. ハナ / Hana", "110 pt", "2. あなた / You", "3. アキラ / Akira"], "gone": ["1. あなた / You", "2. アキラ / Akira", "3. ハナ / Hana", "60 pt"]},
+  {"do": "wait", "sec": 2, "see": ["50 pt", "4. Ken"], "gone": ["40 pt"]},
+  {"do": "wait", "sec": 4, "see": [], "gone": ["スコアボード / Scoreboard", "1. ハナ / Hana", "110 pt", "50 pt", "5. Mei"]}
+ ]}

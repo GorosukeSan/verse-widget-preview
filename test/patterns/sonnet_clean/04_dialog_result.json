@@ -1,0 +1,7 @@
+{"first": ["依頼を受けますか？ / Accept the quest?", "受ける / Accept", "断る / Decline", "あとで / Later"],
+ "steps": [
+  {"do": "click", "on": "断る / Decline", "see": ["選んだ答え / You chose: 断る / Decline"], "gone": ["依頼を受けますか？ / Accept the quest?", "受ける / Accept", "断る / Decline", "あとで / Later"]},
+  {"do": "wait", "sec": 3.5, "see": ["もう一度挑戦しますか？ / Try again?", "はい / Yes", "いいえ / No"], "gone": ["選んだ答え / You chose: 断る / Decline"]},
+  {"do": "click", "on": "いいえ / No", "see": ["選んだ答え / You chose: いいえ / No"], "gone": ["もう一度挑戦しますか？ / Try again?", "はい / Yes", "いいえ / No"]},
+  {"do": "wait", "sec": 3.5, "see": [], "gone": ["選んだ答え / You chose: いいえ / No"]}
+ ]}

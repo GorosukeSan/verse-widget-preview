@@ -1,0 +1,923 @@
+{
+  "name": "verse-widget-preview",
+  "displayName": "Verse Widget Preview",
+  "description": "%description%",
+  "version": "0.3.5",
+  "publisher": "local",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "private": true,
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization"
+  ],
+  "activationEvents": [
+    "onLanguage:verse",
+    "onWebviewPanel:verseWidgetPreview"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "verseWidgetPreview.open",
+        "title": "%open%",
+        "category": "Verse",
+        "icon": {
+          "light": "media/preview-light.svg",
+          "dark": "media/preview-dark.svg"
+        }
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "verseWidgetPreview.open",
+          "when": "resourceExtname == .verse",
+          "group": "navigation@9"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "verseWidgetPreview.open",
+          "when": "resourceExtname == .verse",
+          "group": "navigation@9"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "verseWidgetPreview.open",
+        "key": "ctrl+alt+w",
+        "when": "editorTextFocus && resourceExtname == .verse"
+      }
+    ],
+    "configuration": {
+      "title": "Verse Widget Preview",
+      "properties": {
+        "verseWidgetPreview.language": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "ja",
+            "en"
+          ],
+          "default": "auto",
+          "description": "%language%"
+        },
+        "verseWidgetPreview.font": {
+          "type": "string",
+          "default": "",
+          "description": "%font%"
+        },
+        "verseWidgetPreview.extraRoots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "machine-overridable",
+          "description": "%extraRoots%"
+        },
+        "verseWidgetPreview.mcpUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:8000/mcp",
+          "scope": "machine",
+          "description": "%mcpUrl%"
+        },
+        "verseWidgetPreview.widgetStyles": {
+          "type": "object",
+          "default": {},
+          "markdownDescription": "%widgetStyles%",
+          "properties": {
+            "button_loud": {
+              "type": "object",
+              "properties": {
+                "background": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.background%"
+                },
+                "color": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.color%"
+                },
+                "borderColor": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.borderColor%"
+                },
+                "disabledBackground": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.disabledBackground%"
+                },
+                "disabledColor": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.disabledColor%"
+                },
+                "track": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.track%"
+                },
+                "fill": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.fill%"
+                },
+                "knobColor": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.knobColor%"
+                },
+                "border": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.border%"
+                },
+                "radius": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.radius%"
+                },
+                "width": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.width%"
+                },
+                "height": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.height%"
+                },
+                "paddingX": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.paddingX%"
+                },
+                "textSize": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.textSize%"
+                },
+                "thickness": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.thickness%"
+                },
+                "knob": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.knob%"
+                },
+                "slice": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.slice%"
+                },
+                "uppercase": {
+                  "type": "boolean",
+                  "description": "%style.uppercase%"
+                },
+                "image": {
+                  "type": "string",
+                  "description": "%style.image%"
+                }
+              },
+              "additionalProperties": false
+            },
+            "button_regular": {
+              "type": "object",
+              "properties": {
+                "background": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.background%"
+                },
+                "color": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.color%"
+                },
+                "borderColor": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.borderColor%"
+                },
+                "disabledBackground": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.disabledBackground%"
+                },
+                "disabledColor": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.disabledColor%"
+                },
+                "track": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.track%"
+                },
+                "fill": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.fill%"
+                },
+                "knobColor": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.knobColor%"
+                },
+                "border": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.border%"
+                },
+                "radius": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.radius%"
+                },
+                "width": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.width%"
+                },
+                "height": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.height%"
+                },
+                "paddingX": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.paddingX%"
+                },
+                "textSize": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.textSize%"
+                },
+                "thickness": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.thickness%"
+                },
+                "knob": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.knob%"
+                },
+                "slice": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.slice%"
+                },
+                "uppercase": {
+                  "type": "boolean",
+                  "description": "%style.uppercase%"
+                },
+                "image": {
+                  "type": "string",
+                  "description": "%style.image%"
+                }
+              },
+              "additionalProperties": false
+            },
+            "button_quiet": {
+              "type": "object",
+              "properties": {
+                "background": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.background%"
+                },
+                "color": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.color%"
+                },
+                "borderColor": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.borderColor%"
+                },
+                "disabledBackground": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.disabledBackground%"
+                },
+                "disabledColor": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.disabledColor%"
+                },
+                "track": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.track%"
+                },
+                "fill": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.fill%"
+                },
+                "knobColor": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.knobColor%"
+                },
+                "border": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.border%"
+                },
+                "radius": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.radius%"
+                },
+                "width": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.width%"
+                },
+                "height": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.height%"
+                },
+                "paddingX": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.paddingX%"
+                },
+                "textSize": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.textSize%"
+                },
+                "thickness": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.thickness%"
+                },
+                "knob": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.knob%"
+                },
+                "slice": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.slice%"
+                },
+                "uppercase": {
+                  "type": "boolean",
+                  "description": "%style.uppercase%"
+                },
+                "image": {
+                  "type": "string",
+                  "description": "%style.image%"
+                }
+              },
+              "additionalProperties": false
+            },
+            "slider_regular": {
+              "type": "object",
+              "properties": {
+                "background": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.background%"
+                },
+                "color": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.color%"
+                },
+                "borderColor": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.borderColor%"
+                },
+                "disabledBackground": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.disabledBackground%"
+                },
+                "disabledColor": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.disabledColor%"
+                },
+                "track": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.track%"
+                },
+                "fill": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.fill%"
+                },
+                "knobColor": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.knobColor%"
+                },
+                "border": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.border%"
+                },
+                "radius": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.radius%"
+                },
+                "width": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.width%"
+                },
+                "height": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.height%"
+                },
+                "paddingX": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.paddingX%"
+                },
+                "textSize": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.textSize%"
+                },
+                "thickness": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.thickness%"
+                },
+                "knob": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.knob%"
+                },
+                "slice": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.slice%"
+                },
+                "uppercase": {
+                  "type": "boolean",
+                  "description": "%style.uppercase%"
+                },
+                "image": {
+                  "type": "string",
+                  "description": "%style.image%"
+                }
+              },
+              "additionalProperties": false
+            },
+            "text_block": {
+              "type": "object",
+              "properties": {
+                "background": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.background%"
+                },
+                "color": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.color%"
+                },
+                "borderColor": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.borderColor%"
+                },
+                "disabledBackground": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.disabledBackground%"
+                },
+                "disabledColor": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.disabledColor%"
+                },
+                "track": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.track%"
+                },
+                "fill": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.fill%"
+                },
+                "knobColor": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.knobColor%"
+                },
+                "border": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.border%"
+                },
+                "radius": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.radius%"
+                },
+                "width": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.width%"
+                },
+                "height": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.height%"
+                },
+                "paddingX": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.paddingX%"
+                },
+                "textSize": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.textSize%"
+                },
+                "thickness": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.thickness%"
+                },
+                "knob": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.knob%"
+                },
+                "slice": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.slice%"
+                },
+                "uppercase": {
+                  "type": "boolean",
+                  "description": "%style.uppercase%"
+                },
+                "image": {
+                  "type": "string",
+                  "description": "%style.image%"
+                }
+              },
+              "additionalProperties": false
+            },
+            "ProgressBar": {
+              "type": "object",
+              "properties": {
+                "background": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.background%"
+                },
+                "color": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.color%"
+                },
+                "borderColor": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.borderColor%"
+                },
+                "disabledBackground": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.disabledBackground%"
+                },
+                "disabledColor": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.disabledColor%"
+                },
+                "track": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.track%"
+                },
+                "fill": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.fill%"
+                },
+                "knobColor": {
+                  "type": "string",
+                  "format": "color-hex",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "description": "%style.knobColor%"
+                },
+                "border": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.border%"
+                },
+                "radius": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.radius%"
+                },
+                "width": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.width%"
+                },
+                "height": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.height%"
+                },
+                "paddingX": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.paddingX%"
+                },
+                "textSize": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.textSize%"
+                },
+                "thickness": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.thickness%"
+                },
+                "knob": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.knob%"
+                },
+                "slice": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "%style.slice%"
+                },
+                "uppercase": {
+                  "type": "boolean",
+                  "description": "%style.uppercase%"
+                },
+                "image": {
+                  "type": "string",
+                  "description": "%style.image%"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "background": {
+                "type": "string",
+                "format": "color-hex",
+                "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                "description": "%style.background%"
+              },
+              "color": {
+                "type": "string",
+                "format": "color-hex",
+                "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                "description": "%style.color%"
+              },
+              "borderColor": {
+                "type": "string",
+                "format": "color-hex",
+                "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                "description": "%style.borderColor%"
+              },
+              "disabledBackground": {
+                "type": "string",
+                "format": "color-hex",
+                "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                "description": "%style.disabledBackground%"
+              },
+              "disabledColor": {
+                "type": "string",
+                "format": "color-hex",
+                "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                "description": "%style.disabledColor%"
+              },
+              "track": {
+                "type": "string",
+                "format": "color-hex",
+                "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                "description": "%style.track%"
+              },
+              "fill": {
+                "type": "string",
+                "format": "color-hex",
+                "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                "description": "%style.fill%"
+              },
+              "knobColor": {
+                "type": "string",
+                "format": "color-hex",
+                "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                "description": "%style.knobColor%"
+              },
+              "border": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4000,
+                "description": "%style.border%"
+              },
+              "radius": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4000,
+                "description": "%style.radius%"
+              },
+              "width": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4000,
+                "description": "%style.width%"
+              },
+              "height": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4000,
+                "description": "%style.height%"
+              },
+              "paddingX": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4000,
+                "description": "%style.paddingX%"
+              },
+              "textSize": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4000,
+                "description": "%style.textSize%"
+              },
+              "thickness": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4000,
+                "description": "%style.thickness%"
+              },
+              "knob": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4000,
+                "description": "%style.knob%"
+              },
+              "slice": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4000,
+                "description": "%style.slice%"
+              },
+              "uppercase": {
+                "type": "boolean",
+                "description": "%style.uppercase%"
+              },
+              "image": {
+                "type": "string",
+                "description": "%style.image%"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "typecheck": "tsc --noEmit",
+    "test": "node esbuild.js --test && node --test out/test/engine.test.js",
+    "package": "node esbuild.js --production && vsce package --no-dependencies --allow-missing-repository --no-rewrite-relative-links"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.9.2",
+    "esbuild": "^0.21.5",
+    "typescript": "^5.4.5"
+  }
+}

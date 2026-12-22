@@ -1,0 +1,102 @@
+{
+ "first": [],
+ "steps": [],
+ "rects": [
+  {
+   "hex": "E6194B",
+   "x": 445.0,
+   "y": 295.0,
+   "w": 10.0,
+   "h": 10.0,
+   "why": "揃えを省くと中央（実機で確認した既定値）。元の計算は省略時を Fill とみなしていた"
+  },
+  {
+   "hex": "3CB44B",
+   "x": 70,
+   "y": 80,
+   "w": 100,
+   "h": 60,
+   "why": "Left/Top with padding L20 T30"
+  },
+  {
+   "hex": "FFE119",
+   "x": 705,
+   "y": 60,
+   "w": 120,
+   "h": 80,
+   "why": "Right/Top: 850-120-25, top pad 10"
+  },
+  {
+   "hex": "4363D8",
+   "x": 350.0,
+   "y": 250.0,
+   "w": 200,
+   "h": 100,
+   "why": "Center/Center: 50+(800-200)/2, 50+(500-100)/2"
+  },
+  {
+   "hex": "F58231",
+   "x": 60,
+   "y": 485,
+   "w": 150,
+   "h": 50,
+   "why": "Left/Bottom pad L10 B15: y=550-50-15"
+  },
+  {
+   "hex": "911EB4",
+   "x": 760,
+   "y": 460,
+   "w": 90,
+   "h": 90,
+   "why": "Right/Bottom flush corner"
+  },
+  {
+   "hex": "46F0F0",
+   "x": 250,
+   "y": 200,
+   "w": 400,
+   "h": 40,
+   "why": "Fill/Top pad L200 T150 R200: w=800-400, desired height 40"
+  },
+  {
+   "hex": "F032E6",
+   "x": 450.0,
+   "y": 420,
+   "w": 80,
+   "h": 30,
+   "why": "Center with asymmetric pad L40: offset (800-80)/2+40-0 (Slate adds Pre-Post); Bottom pad 100"
+  },
+  {
+   "hex": "BCF60C",
+   "x": 400,
+   "y": 450,
+   "w": 100,
+   "h": 40,
+   "why": "Fill/Fill with padding 350/400/350/60: w=800-700, h=500-460"
+  },
+  {
+   "hex": "FABEBE",
+   "x": 1000,
+   "y": 50,
+   "w": 300,
+   "h": 200,
+   "why": "child bigger than overlay, Left/Top: size clamped to 300x200"
+  },
+  {
+   "hex": "008080",
+   "x": 1000.0,
+   "y": 100.0,
+   "w": 300,
+   "h": 100,
+   "why": "Center, desired 500 wide clamped to 300: offset 0; y=50+(200-100)/2"
+  },
+  {
+   "hex": "E6BEFF",
+   "x": 1000,
+   "y": 200,
+   "w": 290,
+   "h": 40,
+   "why": "Right/Bottom pad 10: width min(350,300-10)=290, x=300-290-10=0; y=250-40-10"
+  }
+ ]
+}
